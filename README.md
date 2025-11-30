@@ -6,6 +6,10 @@ This project uses [OpenCV](https://pypi.org/project/opencv-python/) for image
 preprocessing (cleaning, thresholding) and [OpenAI](https://platform.openai.com/docs/overview) 
 to parse the visual data into structured recipe formats.
 
+```bash
+uv run ./run_ocr.sh <path_to_directory_with_images> <path_to_output_directory>
+```
+
 ### Input:
 
 ![Sample Recipe Image - Cranberry Pumpkin Bread](./img/PXL_20250901_004315028-0-0.jpg)
