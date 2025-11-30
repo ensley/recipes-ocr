@@ -79,8 +79,8 @@ The project installs a command-line tool named `recipes`. You can run it via `uv
 uv run recipes --help
 ```
 Or, assuming you have run `uv sync` or otherwise created a virtual environment in 
-`recipes/.venv` with the dependencies installed, you can activate the environment and run 
-the tool directly:
+`recipes-ocr/.venv` with the dependencies installed, you can activate the environment 
+and run the tool directly:
 ```bash
 source .venv/bin/activate
 recipes --help
