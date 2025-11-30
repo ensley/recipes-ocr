@@ -55,10 +55,12 @@ def extract_text(src: Path, model: str):
 @ocr.command()
 @click.argument("src", type=click.Path(exists=True, file_okay=False, path_type=Path))
 @click.argument("dst", type=click.File("w"))
-@click.option("--model", type=str, default="gpt-5", show_default=True, help="The OpenAI model to use.")
+@click.option(
+    "--model", type=str, default="gpt-5", show_default=True, help="The OpenAI model to use."
+)
 def batch_prepare(src, dst, model):
     """Create an OpenAI batch file from images in SRC and write it to DST."""
-    click.echo(f"Preparing batch file...")
+    click.echo("Preparing batch file...")
     tasks = ai.assemble_batch_tasks(src.iterdir(), model)
     for task in tasks:
         dst.write(json.dumps(task) + "\n")
@@ -69,7 +71,7 @@ def batch_prepare(src, dst, model):
 @click.argument("dst", type=click.File("w"))
 def batch_submit(src, dst):
     """Start a batch job on the OpenAI API from the batch file SRC and write the job ID to DST."""
-    click.echo(f"Submitting batch job...")
+    click.echo("Submitting batch job...")
     batch_job_id = ai.create_batch_job(src)
     dst.write(batch_job_id)
     click.echo(f"Batch job ID: {batch_job_id}")
@@ -77,7 +79,9 @@ def batch_submit(src, dst):
 
 @ocr.command()
 @click.argument("src", type=click.File("r"))
-@click.argument("dst", type=click.Path(file_okay=False, writable=True, resolve_path=True, path_type=Path))
+@click.argument(
+    "dst", type=click.Path(file_okay=False, writable=True, resolve_path=True, path_type=Path)
+)
 def batch_retrieve(src, dst):
     """Check the status of the batch job with ID from SRC and write the results to DST."""
     batch_job_id = src.read()
@@ -85,8 +89,12 @@ def batch_retrieve(src, dst):
     with console.status("[bold green]Checking batch job status...") as status:
         while batch_job_status not in ("completed", "failed"):
             sleep(10)
-            batch_job_status, tasks_total, tasks_complete = ai.check_batch_job_status_and_retrieve(batch_job_id, dst)
-            status.update(f"[bold green]Batch job status: {batch_job_status} ({tasks_complete}/{tasks_total})")
+            batch_job_status, tasks_total, tasks_complete = ai.check_batch_job_status_and_retrieve(
+                batch_job_id, dst
+            )
+            status.update(
+                f"[bold green]Batch job status: {batch_job_status} ({tasks_complete}/{tasks_total})"
+            )
 
     if batch_job_status == "failed":
         raise click.ClickException("Batch job failed.")
@@ -96,7 +104,9 @@ def batch_retrieve(src, dst):
 
 @ocr.command()
 @click.argument("src", type=click.File("r"))
-@click.argument("dst", type=click.Path(file_okay=False, writable=True, resolve_path=True, path_type=Path))
+@click.argument(
+    "dst", type=click.Path(file_okay=False, writable=True, resolve_path=True, path_type=Path)
+)
 def batch_postprocess(src, dst):
     """Postprocess the results from SRC and write them to the folder DST."""
     click.echo(f"Writing text files to {dst}")

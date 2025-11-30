@@ -10,5 +10,5 @@ def rewrap(text: str, width: int) -> str:
     return "\n".join(textwrap.fill(line, width=width) for line in lines)
 
 
-def encode_image(fp: Path) -> bytes:
+def encode_image(fp: Path) -> str:
     return base64.b64encode(fp.read_bytes()).decode("utf-8")

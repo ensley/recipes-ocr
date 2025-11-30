@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import cv2 as cv
@@ -5,9 +6,11 @@ import numpy as np
 
 
 def preprocess(fp: Path, dst: Path) -> None:
-    img = cv.imread(fp, cv.IMREAD_GRAYSCALE)
-    result_planes = []
+    img = cv.imread(os.fspath(fp), cv.IMREAD_GRAYSCALE)
+    if img is None:
+        raise ValueError(f"Failed to read image from {fp}")
 
+    result_planes = []
     for plane in cv.split(img):
         dilated_img = cv.dilate(plane, np.ones((7, 7), np.uint8))
         bg_img = cv.medianBlur(dilated_img, 21)
@@ -34,4 +37,4 @@ def preprocess(fp: Path, dst: Path) -> None:
     )
 
     outpath = dst / fp.name
-    cv.imwrite(outpath, result_thresh_norm)
+    cv.imwrite(os.fspath(outpath), result_thresh_norm)
